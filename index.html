@@ -1,6 +1,106 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML Parser Segmentation Test</title>
+  <meta name="description" content="HTML comparison cases for parser segmentation and Transifex Live.">
+</head>
 <body>
-    <h1>Mi primer sitio</h1>
+  <h1>HTML Parser Segmentation Test</h1>
+  <p>This file tests whether an HTML parser extracts text as whole blocks, splits at inline markup, or preserves element structure. Case numbers correspond to the MDX test file.</p>
+
+  <section id="case-01"><h2>01. Plain paragraph</h2>
+    <p>Welcome to our documentation.</p>
+  </section>
+  <section id="case-02"><h2>02. Bold text</h2>
+    <p>You can <strong>save your changes</strong> at any time.</p>
+  </section>
+  <section id="case-03"><h2>03. Italic and inline code</h2>
+    <p>Please <em>review</em> the <code>project_id</code> setting before continuing.</p>
+  </section>
+  <section id="case-04"><h2>04. HTML link</h2>
+    <p>Read the <a href="https://example.com/docs/start">getting started guide</a> to configure your project.</p>
+  </section>
+  <section id="case-05"><h2>05. Mixed inline formatting</h2>
+    <p><strong>Important:</strong> Read the <a href="https://example.com/setup">setup instructions</a> before you <em>publish</em>.</p>
+  </section>
+  <section id="case-06"><h2>06. Adjacent and nested formatting</h2>
+    <p>This is <strong>bold with an <a href="https://example.com/details">inline link</a></strong> inside the same sentence.</p>
+  </section>
+  <section id="case-07"><h2>07. Inline button element (MDX JSX equivalent)</h2>
+    <p>Click <button type="button" class="primary">Save changes</button> to continue.</p>
+  </section>
+  <section id="case-08"><h2>08. Custom element with text-valued attributes (MDX JSX equivalent)</h2>
+    <tx-alert title="Important notice" severity="warning">Your session will expire soon.</tx-alert>
+  </section>
+  <section id="case-09"><h2>09. Custom element with nested formatting (MDX JSX equivalent)</h2>
+    <tx-callout data-type="tip"><p>Use <strong>automatic updates</strong> for your <a href="https://example.com/workflow">translation workflow</a>.</p></tx-callout>
+  </section>
+  <section id="case-10"><h2>10. HTML element between text nodes</h2>
+    <p>You have <strong>three pending tasks</strong> in your workspace.</p>
+  </section>
+  <section id="case-11"><h2>11. Variable placeholders (HTML alternative to React expressions)</h2>
+    <p>Hello, {{userName}}! You have {{pendingCount}} messages.</p>
+  </section>
+  <section id="case-12"><h2>12. HTML entities and escaped text</h2>
+    <p>Terms &amp; conditions apply. Use <strong>Save &amp; Continue</strong> to proceed.</p>
+  </section>
+  <section id="case-13"><h2>13. List items with inline markup</h2>
+    <ul>
+      <li>Create a <strong>new project</strong>.</li>
+      <li>Invite <a href="https://example.com/team">your teammates</a>.</li>
+      <li>Select <span class="badge" data-color="green">Active</span> to filter projects.</li>
+    </ul>
+  </section>
+  <section id="case-14"><h2>14. Heading with formatting</h2>
+    <h3>Manage <strong>translation memory</strong> efficiently</h3>
+  </section>
+  <section id="case-15"><h2>15. Blockquote with link</h2>
+    <blockquote><p>Tip: See the <a href="https://example.com/api">API reference</a> for advanced configuration.</p></blockquote>
+  </section>
+  <section id="case-16"><h2>16. HTML table</h2>
+    <table><thead><tr><th>Feature</th><th>Description</th></tr></thead><tbody>
+      <tr><td><strong>Live</strong></td><td>Translate content directly on a website.</td></tr>
+      <tr><td><a href="https://example.com/api">API</a></td><td>Automate your localization workflow.</td></tr>
+    </tbody></table>
+  </section>
+  <section id="case-17"><h2>17. Repeated text across markup types</h2>
+    <p>Save changes.</p>
+    <p><strong>Save changes.</strong></p>
+    <p><button type="button">Save changes.</button></p>
+    <p><a href="https://example.com/save">Save changes.</a></p>
+  </section>
+  <section id="case-18"><h2>18. Separate child text elements (MDX JSX equivalent)</h2>
+    <article class="card"><h3>Project settings</h3><p>Manage your language preferences.</p></article>
+  </section>
+  <section id="case-19"><h2>19. Multiline paragraph with inline markup</h2>
+    <p>Start by configuring your <strong>source language</strong> and then assign
+    <a href="https://example.com/translators">translators</a> to the project.</p>
+  </section>
+  <section id="case-20"><h2>20. Content commonly seen in Live DOM markup</h2>
+    <p>Welcome to <a href="https://example.com">our platform</a>. You can <strong>start translating</strong> today.</p>
+  </section>
+  <section id="case-21"><h2>21. Wrapper with text and link (MDX JSX equivalent)</h2>
+    <aside class="banner" data-variant="info">Your trial ends in <strong>7 days</strong>. <a href="https://example.com/billing">Update billing</a>.</aside>
+  </section>
+  <section id="case-22"><h2>22. Non-translatable examples to inspect</h2>
+    <p>The product code is <code>TX-1042</code>, and the endpoint is <code>https://api.example.com/v1</code>.</p>
+    <pre><code>const message = "This sentence is inside a code fence";</code></pre>
+  </section>
+
+  <hr>
+  <section id="suggested-checks">
+    <h2>Suggested checks</h2>
+    <ol>
+      <li>Does each paragraph become one segment, or does each inline element create another segment?</li>
+      <li>Are links preserved as placeholders, converted to markup, or stripped while retaining link text?</li>
+      <li>Are strong, emphasis, inline code, and custom-element children preserved as tags or placeholders?</li>
+      <li>Are text-valued attributes such as the title on the custom alert extracted separately?</li>
+      <li>Do identical visible sentences in cases 17 and 20 yield matching source strings?</li>
+      <li>Does parsing normalize whitespace, newlines, HTML entities, and punctuation?</li>
+      <li>Does the parser exclude code blocks, code spans, and URLs from translation?</li>
+    </ol>
+  </section>
 </body>
 </html>
